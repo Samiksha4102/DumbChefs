@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import dns from "dns";
 import connectDB from "./config/database.js";
 import userRoute from "./routes/userRoute.js";
 import cookieParser from "cookie-parser";
@@ -10,6 +11,9 @@ import axios from "axios";
 import recipeRoute from "./routes/recipeRoute.js";
 import imageRoute from "./routes/imageRoute.js";
 import chatRoute from "./routes/chatRoute.js";
+
+// Fix DNS resolution for MongoDB SRV lookup
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 dotenv.config();
 const app = express();
